@@ -8,9 +8,13 @@ release.properties
 
 # Environment & secrets
 .env
-.env.local
+.env.*
+!.env.example
+application-local.properties
 *.pem
 *.key
+*.p12
+*.jks
 
 # IDE & OS files
 .idea/
