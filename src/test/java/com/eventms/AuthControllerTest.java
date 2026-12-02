@@ -23,6 +23,7 @@ import java.util.Optional;
 
 import static org.hamcrest.Matchers.not;
 import static org.hamcrest.Matchers.containsString;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -101,6 +102,38 @@ class AuthControllerTest {
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{\"email\":\"admin@eventms.local\",\"password\":\"StrongPass@123\"}"))
             .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void publicOrganizerRegistrationCreatesOrganizerRoleAndHidesPassword() throws Exception {
+        when(userRepository.existsByEmailIgnoreCase("lead@nit.edu")).thenReturn(false);
+        when(userRepository.save(any(User.class))).thenAnswer(inv -> {
+            User u = inv.getArgument(0);
+            ReflectionTestUtils.setField(u, "id", 2L);
+            return u;
+        });
+
+        String payload = """
+            {
+              "name": "Prof. Ananya",
+              "organization": "NIT Campus",
+              "managementId": "CSE-FEST",
+              "email": "lead@nit.edu",
+              "password": "MySecretPassword@1"
+            }
+            """;
+
+        mockMvc.perform(post("/api/auth/register")
+                .with(csrf())
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(payload))
+            .andExpect(status().isCreated())
+            .andExpect(jsonPath("$.email").value("lead@nit.edu"))
+            .andExpect(jsonPath("$.role").value("ROLE_ORGANIZER"))
+            .andExpect(jsonPath("$.organization").value("NIT Campus"))
+            .andExpect(jsonPath("$.managementId").value("CSE-FEST"))
+            .andExpect(content().string(not(containsString("MySecretPassword@1"))))
+            .andExpect(content().string(not(containsString("password"))));
     }
 }
 

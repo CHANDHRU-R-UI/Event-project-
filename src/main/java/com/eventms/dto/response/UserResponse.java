@@ -8,12 +8,16 @@ public class UserResponse {
     private String name;
     private String email;
     private String role;
+    private String organization;
+    private String managementId;
 
-    public UserResponse(Long id, String name, String email, String role) {
+    public UserResponse(Long id, String name, String email, String role, String organization, String managementId) {
         this.id = id;
         this.name = name;
         this.email = email;
         this.role = role;
+        this.organization = organization;
+        this.managementId = managementId;
     }
 
     public static UserResponse fromEntity(User user) {
@@ -21,7 +25,9 @@ public class UserResponse {
             user.getId(),
             user.getName(),
             user.getEmail(),
-            user.getRole().name()
+            user.getRole().name(),
+            user.getOrganization(),
+            user.getManagementId()
         );
     }
 
@@ -40,5 +46,12 @@ public class UserResponse {
     public String getRole() {
         return role;
     }
-}
 
+    public String getOrganization() {
+        return organization;
+    }
+
+    public String getManagementId() {
+        return managementId;
+    }
+}

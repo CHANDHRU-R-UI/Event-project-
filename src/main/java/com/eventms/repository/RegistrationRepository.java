@@ -19,6 +19,10 @@ public interface RegistrationRepository extends JpaRepository<Registration, Long
 
     Optional<Registration> findByRegistrationCodeIgnoreCase(String registrationCode);
 
+    Optional<Registration> findByEventIdAndRegistrationCodeIgnoreCase(Long eventId, String registrationCode);
+
+    Optional<Registration> findByEventIdAndMobile(Long eventId, String mobile);
+
     List<Registration> findByEventIdOrderByRegistrationTimeDesc(Long eventId);
 }
 

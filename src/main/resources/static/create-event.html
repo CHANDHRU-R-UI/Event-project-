@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Event - EventMS</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <a href="/dashboard.html" class="brand">EventMS Organizer</a>
+        <nav class="nav-links">
+            <a href="/dashboard.html">Dashboard</a>
+            <a href="/manage-events.html">Events</a>
+            <a href="/create-event.html" class="active">Create Event</a>
+            <a href="/participants.html">Participants</a>
+            <a href="/qr-scanner.html">QR Scanner</a>
+            <a href="/attendance-reports.html">Reports</a>
+            <span id="user-badge" class="badge badge-success">Loading...</span>
+            <button id="logout-btn" type="button" class="btn btn-outline btn-sm">Logout</button>
+        </nav>
+    </header>
+
+    <main class="narrow-container">
+        <section class="card">
+            <h1 id="event-form-title">Create New Event</h1>
+            <p class="subtitle" id="event-form-subtitle">Configure event schedule, venue, and maximum participant capacity.</p>
+
+            <div id="event-form-alert" class="alert hidden"></div>
+
+            <form id="event-form">
+                <div class="form-group">
+                    <label for="eventName">Event Name *</label>
+                    <input type="text" id="eventName" class="form-control" maxlength="150"
+                           placeholder="e.g., Annual Tech Symposium 2026" required>
+                    <div class="field-error" data-error-for="eventName"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description *</label>
+                    <textarea id="description" class="form-control" maxlength="3000"
+                              placeholder="Describe the agenda, speakers, and eligibility..." required></textarea>
+                    <div class="field-error" data-error-for="description"></div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="eventDate">Event Date *</label>
+                        <input type="date" id="eventDate" class="form-control" required>
+                        <div class="field-error" data-error-for="eventDate"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="startTime">Start Time *</label>
+                        <input type="time" id="startTime" class="form-control" required>
+                        <div class="field-error" data-error-for="startTime"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="endTime">End Time *</label>
+                        <input type="time" id="endTime" class="form-control" required>
+                        <div class="field-error" data-error-for="endTime"></div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="venue">Venue *</label>
+                        <input type="text" id="venue" class="form-control" maxlength="200"
+                               placeholder="e.g., Main Auditorium, Block A" required>
+                        <div class="field-error" data-error-for="venue"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="capacity">Maximum Capacity *</label>
+                        <input type="number" id="capacity" class="form-control" min="1" max="100000"
+                               placeholder="100" required>
+                        <div class="field-error" data-error-for="capacity"></div>
+                    </div>
+                </div>
+
+                <div class="hero-actions" style="margin-top:0.75rem;">
+                    <button type="submit" id="event-submit-btn" class="btn btn-primary">Save Event</button>
+                    <a href="/manage-events.html" class="btn btn-outline">Cancel</a>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/common.js"></script>
+    <script src="/js/create-event.js"></script>
+</body>
+</html>
+

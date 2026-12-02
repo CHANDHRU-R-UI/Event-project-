@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events - EventMS</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <a href="/" class="brand">EventMS</a>
+        <nav class="nav-links">
+            <a href="/">Home</a>
+            <a href="/events.html" class="active">Events</a>
+            <a href="/registration.html">Register</a>
+            <a href="/my-ticket.html">My Ticket</a>
+            <a href="/login.html" class="btn btn-primary">Organizer Login</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="section-header">
+            <div>
+                <h1>All Events</h1>
+                <p class="subtitle" style="margin-bottom:0;">Search events by name or venue, check live seat counts, and register.</p>
+            </div>
+        </div>
+
+        <div class="toolbar">
+            <input type="text" id="event-search" class="form-control" placeholder="Search by event name or venue..." style="flex:1;">
+            <select id="event-status-filter" class="form-control">
+                <option value="ALL">All Statuses</option>
+                <option value="OPEN">Open for Registration</option>
+                <option value="FULL">Full</option>
+                <option value="CLOSED">Closed</option>
+            </select>
+        </div>
+
+        <div id="events-alert" class="alert hidden"></div>
+        <div id="events-grid" class="events-grid">
+            <div class="card empty-state">Loading events...</div>
+        </div>
+    </main>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/common.js"></script>
+    <script src="/js/public-events.js"></script>
+</body>
+</html>
+

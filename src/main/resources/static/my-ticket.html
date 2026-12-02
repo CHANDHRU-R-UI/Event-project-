@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Ticket - EventMS</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <a href="/" class="brand">EventMS</a>
+        <nav class="nav-links">
+            <a href="/">Home</a>
+            <a href="/events.html">Events</a>
+            <a href="/registration.html">Register</a>
+            <a href="/my-ticket.html" class="active">My Ticket</a>
+            <a href="/login.html" class="btn btn-primary">Organizer Login</a>
+        </nav>
+    </header>
+
+    <main class="narrow-container">
+        <section class="card">
+            <h1>Retrieve My Ticket</h1>
+            <p class="subtitle">Enter your Registration Code (e.g., REG-XXXXXXXXXX) to view attendance status, re-issue your QR pass, download your certificate, or submit feedback.</p>
+
+            <form id="ticket-lookup-form" class="toolbar" style="margin-bottom:0;">
+                <input type="text" id="lookup-code" class="form-control" placeholder="Enter Registration Code" required style="flex:1;">
+                <button type="submit" class="btn btn-primary">Find Ticket</button>
+            </form>
+        </section>
+
+        <div id="ticket-alert" class="alert hidden"></div>
+
+        <section id="ticket-result-card" class="card hidden">
+            <div class="section-header" style="margin-bottom:0.75rem;">
+                <div>
+                    <h2 id="ticket-event-name">-</h2>
+                    <div id="ticket-code-display" class="reg-code"></div>
+                </div>
+                <div id="ticket-badges" style="display:flex; gap:0.5rem; flex-wrap:wrap;"></div>
+            </div>
+
+            <div id="ticket-details" class="detail-list"></div>
+
+            <!-- QR Pass Display / Re-issue -->
+            <div id="ticket-qr-section" class="pass-box hidden">
+                <h3>Your Active QR Pass</h3>
+                <img id="ticket-qr-img" class="qr-image" alt="QR Pass">
+                <div class="hero-actions" style="justify-content:center; margin-top:0.75rem;">
+                    <button type="button" id="ticket-download-png" class="btn btn-primary btn-sm">Download PNG</button>
+                    <button type="button" id="ticket-download-pdf" class="btn btn-outline btn-sm">Download PDF</button>
+                </div>
+            </div>
+
+            <div id="reissue-section" class="card hidden" style="background:#f8fafc; margin-top:1rem;">
+                <h3>Need Your QR Pass on This Device?</h3>
+                <p class="subtitle" style="margin-bottom:0.85rem;">
+                    For security, raw QR tokens are not stored in the database. Verify your registered email or mobile number to issue a fresh QR pass (this replaces any previous pass).
+                </p>
+                <form id="reissue-form" class="toolbar" style="margin-bottom:0;">
+                    <input type="text" id="reissue-verification" class="form-control"
+                           placeholder="Registered email or mobile number" required style="flex:1;">
+                    <button type="submit" class="btn btn-primary">Generate QR Pass</button>
+                </form>
+            </div>
+
+            <!-- Certificate Download -->
+            <div id="certificate-section" class="alert alert-success hidden" style="margin-top:1rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+                <div>
+                    <strong>Attendance Verified!</strong> You are eligible for a Participation Certificate.
+                </div>
+                <button type="button" id="download-cert-btn" class="btn btn-success btn-sm">Download Certificate (PDF)</button>
+            </div>
+
+            <!-- Feedback Form -->
+            <div id="feedback-section" class="card hidden" style="margin-top:1.25rem; margin-bottom:0;">
+                <h3>Submit Event Feedback</h3>
+                <p class="subtitle">Share your experience to help organizers improve future events.</p>
+                <div id="feedback-alert" class="alert hidden"></div>
+                <form id="feedback-form">
+                    <div class="form-group">
+                        <label for="feedback-rating">Rating (1 = Poor, 5 = Excellent) *</label>
+                        <select id="feedback-rating" class="form-control" required>
+                            <option value="5">5 - Excellent</option>
+                            <option value="4">4 - Good</option>
+                            <option value="3">3 - Average</option>
+                            <option value="2">2 - Fair</option>
+                            <option value="1">1 - Needs Improvement</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="feedback-comments">Comments (Optional)</label>
+                        <textarea id="feedback-comments" class="form-control" maxlength="1500"
+                                  placeholder="What did you enjoy or what could be improved?"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit Feedback</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/common.js"></script>
+    <script src="/js/ticket.js"></script>
+</body>
+</html>
+

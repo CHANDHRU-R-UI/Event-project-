@@ -1,5 +1,5 @@
 /**
- * Shared Fetch API helper with automatic CSRF token handling.
+ * Shared Fetch API helper with automatic CSRF token handling and file downloads.
  */
 const ApiClient = {
     getCookie(name) {
@@ -67,6 +67,44 @@ const ApiClient = {
         return data;
     },
 
+    async downloadFile(url, options = {}, defaultFilename = "download") {
+        const method = (options.method || "GET").toUpperCase();
+        const headers = { ...(options.headers || {}) };
+
+        if (options.body && !headers["Content-Type"]) {
+            headers["Content-Type"] = "application/json";
+        }
+
+        if (["POST", "PUT", "PATCH", "DELETE"].includes(method)) {
+            const csrfToken = await this.ensureCsrfToken();
+            if (csrfToken) {
+                headers["X-XSRF-TOKEN"] = csrfToken;
+            }
+        }
+
+        const response = await fetch(url, {
+            ...options,
+            method,
+            headers,
+            credentials: "same-origin"
+        });
+
+        if (!response.ok) {
+            const errJson = await response.json().catch(() => null);
+            throw new Error((errJson && errJson.message) || `Download failed (${response.status})`);
+        }
+
+        const blob = await response.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = blobUrl;
+        link.download = defaultFilename;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(blobUrl);
+    },
+
     get(url) {
         return this.request(url, { method: "GET" });
     },
@@ -92,4 +130,3 @@ const ApiClient = {
         });
     }
 };
-

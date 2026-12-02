@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Details - EventMS</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <a href="/" class="brand">EventMS</a>
+        <nav class="nav-links">
+            <a href="/">Home</a>
+            <a href="/events.html" class="active">Events</a>
+            <a href="/registration.html">Register</a>
+            <a href="/my-ticket.html">My Ticket</a>
+            <a href="/login.html" class="btn btn-primary">Organizer Login</a>
+        </nav>
+    </header>
+
+    <main class="narrow-container">
+        <div style="margin-bottom:1rem;">
+            <a href="/events.html" class="btn btn-outline btn-sm">&larr; Back to Events</a>
+        </div>
+
+        <div id="details-alert" class="alert hidden"></div>
+
+        <section id="event-details-card" class="card">
+            <div class="empty-state">Loading event details...</div>
+        </section>
+    </main>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/common.js"></script>
+    <script src="/js/public-events.js"></script>
+</body>
+</html>
+

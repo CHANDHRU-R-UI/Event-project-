@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Organizer Login - EventMS</title>
+    <title>Organizer Portal - EventMS</title>
     <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
@@ -11,32 +11,96 @@
         <a href="/" class="brand">EventMS</a>
         <nav class="nav-links">
             <a href="/">Home</a>
-            <a href="/login.html">Organizer Login</a>
+            <a href="/events.html">Events</a>
+            <a href="/registration.html">Register</a>
+            <a href="/my-ticket.html">My Ticket</a>
+            <a href="/login.html" class="active">Organizer Portal</a>
         </nav>
     </header>
 
     <main class="auth-container">
         <section class="card">
-            <h1>Organizer Sign In</h1>
-            <p class="subtitle">Sign in to manage events, participants, and QR attendance.</p>
+            <div class="auth-tabs" role="tablist">
+                <button type="button" id="tab-signin" class="auth-tab active" role="tab">Organizer Sign In</button>
+                <button type="button" id="tab-register" class="auth-tab" role="tab">Create Organizer Account</button>
+            </div>
 
-            <div id="login-error" class="alert alert-error hidden" role="alert"></div>
+            <div id="login-alert" class="alert hidden" role="alert"></div>
 
-            <form id="login-form">
-                <div class="form-group">
-                    <label for="email">Email Address</label>
-                    <input type="email" id="email" name="email" class="form-control"
-                           placeholder="admin@eventms.local" required autocomplete="email">
-                </div>
+            <!-- Sign In Panel -->
+            <div id="signin-panel">
+                <h1>Organizer Sign In</h1>
+                <p class="subtitle">Sign in with your organizer email and password to manage your events and QR attendance.</p>
 
-                <div class="form-group">
-                    <label for="password">Password</label>
-                    <input type="password" id="password" name="password" class="form-control"
-                           placeholder="Enter your password" required autocomplete="current-password">
-                </div>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" class="form-control"
+                               placeholder="organizer@college.edu" required autocomplete="email">
+                    </div>
 
-                <button type="submit" id="login-btn" class="btn btn-primary btn-block">Sign In</button>
-            </form>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" class="form-control"
+                               placeholder="Enter your password" required autocomplete="current-password">
+                    </div>
+
+                    <button type="submit" id="login-btn" class="btn btn-primary btn-block">Sign In</button>
+                </form>
+            </div>
+
+            <!-- Register Organizer Panel -->
+            <div id="register-panel" class="hidden">
+                <h1>Register as Event Organizer</h1>
+                <p class="subtitle">Enter your college or management details and choose an email and password to host and manage your events.</p>
+
+                <form id="organizer-register-form">
+                    <div class="form-group">
+                        <label for="reg-name">Your Full Name *</label>
+                        <input type="text" id="reg-name" class="form-control"
+                               placeholder="e.g., Prof. Ananya Rao" required minlength="2" maxlength="100">
+                        <div class="field-error" data-error-for="name"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-organization">College / Institution / Organization Name *</label>
+                        <input type="text" id="reg-organization" class="form-control"
+                               placeholder="e.g., National Institute of Technology" required minlength="2" maxlength="150">
+                        <div class="field-error" data-error-for="organization"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-management-id">Department / Club / Management ID *</label>
+                        <input type="text" id="reg-management-id" class="form-control"
+                               placeholder="e.g., CSE Dept / TechFest Committee" required minlength="2" maxlength="100">
+                        <div class="field-error" data-error-for="managementId"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-email">Choose Login Email *</label>
+                        <input type="email" id="reg-email" class="form-control"
+                               placeholder="events@yourcollege.edu" required maxlength="150" autocomplete="email">
+                        <div class="field-error" data-error-for="email"></div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reg-password">Choose Password *</label>
+                            <input type="password" id="reg-password" class="form-control"
+                                   placeholder="Min. 8 characters" required minlength="8" maxlength="100" autocomplete="new-password">
+                            <div class="field-error" data-error-for="password"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reg-confirm-password">Confirm Password *</label>
+                            <input type="password" id="reg-confirm-password" class="form-control"
+                                   placeholder="Repeat password" required minlength="8" maxlength="100" autocomplete="new-password">
+                        </div>
+                    </div>
+
+                    <button type="submit" id="register-btn" class="btn btn-primary btn-block">Create Organizer Account</button>
+                </form>
+            </div>
         </section>
     </main>
 
@@ -44,4 +108,3 @@
     <script src="/js/auth.js"></script>
 </body>
 </html>
-

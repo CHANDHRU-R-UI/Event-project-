@@ -1,8 +1,11 @@
 package com.eventms.controller;
 
 import com.eventms.dto.request.LoginRequest;
+import com.eventms.dto.request.OrganizerRegisterRequest;
 import com.eventms.dto.response.UserResponse;
 import com.eventms.entity.User;
+import com.eventms.entity.enums.Role;
+import com.eventms.exception.BadRequestException;
 import com.eventms.repository.UserRepository;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
@@ -16,6 +19,7 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.context.SecurityContextRepository;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -32,14 +36,17 @@ public class AuthController {
     private final AuthenticationManager authenticationManager;
     private final SecurityContextRepository securityContextRepository;
     private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
 
     public AuthController(
             AuthenticationManager authenticationManager,
             SecurityContextRepository securityContextRepository,
-            UserRepository userRepository) {
+            UserRepository userRepository,
+            PasswordEncoder passwordEncoder) {
         this.authenticationManager = authenticationManager;
         this.securityContextRepository = securityContextRepository;
         this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     /**
@@ -48,6 +55,30 @@ public class AuthController {
     @GetMapping("/csrf")
     public ResponseEntity<Map<String, String>> csrf() {
         return ResponseEntity.ok(Map.of("status", "ok"));
+    }
+
+    /**
+     * Allows any college/event organizer to register with their organization/management
+     * details and choose their own email and password. Always assigns ROLE_ORGANIZER.
+     */
+    @PostMapping("/register")
+    public ResponseEntity<UserResponse> registerOrganizer(@Valid @RequestBody OrganizerRegisterRequest req) {
+        String normalizedEmail = req.getEmail().trim().toLowerCase();
+        if (userRepository.existsByEmailIgnoreCase(normalizedEmail)) {
+            throw new BadRequestException("An organizer account with this email already exists.");
+        }
+
+        User organizer = new User(
+            req.getName().trim(),
+            normalizedEmail,
+            passwordEncoder.encode(req.getPassword()),
+            Role.ROLE_ORGANIZER
+        );
+        organizer.setOrganization(req.getOrganization().trim());
+        organizer.setManagementId(req.getManagementId().trim());
+
+        User saved = userRepository.save(organizer);
+        return ResponseEntity.status(HttpStatus.CREATED).body(UserResponse.fromEntity(saved));
     }
 
     @PostMapping("/login")

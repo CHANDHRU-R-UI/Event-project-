@@ -10,5 +10,7 @@ public interface QrTokenRepository extends JpaRepository<QrToken, Long> {
     Optional<QrToken> findByTokenHashAndActiveTrue(String tokenHash);
 
     Optional<QrToken> findByRegistrationId(Long registrationId);
+
+    boolean existsByTokenHash(String tokenHash);
 }
 

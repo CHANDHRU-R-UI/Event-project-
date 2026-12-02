@@ -54,6 +54,19 @@
             <scope>runtime</scope>
         </dependency>
 
+        <!-- Email Notifications (optional, gracefully skipped if SMTP is not configured) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-mail</artifactId>
+        </dependency>
+
+        <!-- OpenPDF: Server-side PDF QR Pass and Participation Certificate Generation -->
+        <dependency>
+            <groupId>com.github.librepdf</groupId>
+            <artifactId>openpdf</artifactId>
+            <version>2.0.3</version>
+        </dependency>
+
         <!-- ZXing: Server-side QR Code PNG Generation -->
         <dependency>
             <groupId>com.google.zxing</groupId>
@@ -75,6 +88,11 @@
         <dependency>
             <groupId>org.springframework.security</groupId>
             <artifactId>spring-security-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
             <scope>test</scope>
         </dependency>
     </dependencies>

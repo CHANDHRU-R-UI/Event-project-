@@ -76,6 +76,7 @@ public class SecurityConfig {
                     "/favicon.ico",
                     "/api/public/**",
                     "/api/auth/login",
+                    "/api/auth/register",
                     "/api/auth/logout",
                     "/api/auth/csrf"
                 ).permitAll()
@@ -89,7 +90,8 @@ public class SecurityConfig {
                     "/attendance-reports.html",
                     "/api/events/**",
                     "/api/registrations/**",
-                    "/api/attendance/**"
+                    "/api/attendance/**",
+                    "/api/dashboard/**"
                 ).hasAnyRole("ADMIN", "ORGANIZER")
                 .anyRequest().authenticated()
             );

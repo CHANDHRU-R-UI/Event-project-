@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Scanner &amp; Check-In - EventMS</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <a href="/dashboard.html" class="brand">EventMS Organizer</a>
+        <nav class="nav-links">
+            <a href="/dashboard.html">Dashboard</a>
+            <a href="/manage-events.html">Events</a>
+            <a href="/create-event.html">Create Event</a>
+            <a href="/participants.html">Participants</a>
+            <a href="/qr-scanner.html" class="active">QR Scanner</a>
+            <a href="/attendance-reports.html">Reports</a>
+            <span id="user-badge" class="badge badge-success">Loading...</span>
+            <button id="logout-btn" type="button" class="btn btn-outline btn-sm">Logout</button>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="section-header">
+            <div>
+                <h1>QR Attendance Scanner</h1>
+                <p class="subtitle" style="margin-bottom:0;">Select an event, scan participant QR passes using your camera, or use manual check-in.</p>
+            </div>
+        </div>
+
+        <section class="card" style="padding:1.25rem;">
+            <div class="toolbar" style="margin-bottom:0;">
+                <label for="scanner-event-select" style="font-weight:600;">Active Event:</label>
+                <select id="scanner-event-select" class="form-control" style="flex:1;">
+                    <option value="">Loading events...</option>
+                </select>
+                <span id="scanner-live-stats" class="badge badge-neutral">Present: - / -</span>
+            </div>
+        </section>
+
+        <div id="scan-result-alert" class="alert hidden" role="alert"></div>
+
+        <div class="two-col-grid">
+            <!-- Camera Scanner -->
+            <section class="card">
+                <h2>Camera QR Scanner</h2>
+                <p class="subtitle">Allow browser camera access and hold the participant's QR code inside the frame.</p>
+
+                <div id="qr-reader" class="scanner-box">
+                    <span>Camera preview is stopped</span>
+                </div>
+
+                <div class="hero-actions">
+                    <button type="button" id="start-camera-btn" class="btn btn-primary">Start Camera</button>
+                    <button type="button" id="stop-camera-btn" class="btn btn-outline" disabled>Stop Camera</button>
+                </div>
+            </section>
+
+            <!-- Manual Check-in Fallback & Last Check-in Card -->
+            <section class="card">
+                <h2>Manual Check-In Fallback</h2>
+                <p class="subtitle">If camera scanning is unavailable, check in a participant using their Registration Code or Mobile Number.</p>
+
+                <form id="manual-checkin-form">
+                    <div class="form-group">
+                        <label for="manual-identifier">Registration Code or Mobile Number *</label>
+                        <input type="text" id="manual-identifier" class="form-control"
+                               placeholder="e.g., REG-A7K9M2P4Q8 or 9876543210" required>
+                    </div>
+                    <button type="submit" id="manual-checkin-btn" class="btn btn-success btn-block">
+                        Mark Present Manually
+                    </button>
+                </form>
+
+                <div id="last-checkin-card" class="hidden" style="margin-top:1.5rem; border-top:1px solid var(--border); padding-top:1rem;">
+                    <h3>Last Verified Participant</h3>
+                    <div id="last-checkin-details" class="detail-list"></div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="/js/vendor/html5-qrcode.min.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/common.js"></script>
+    <script src="/js/scanner.js"></script>
+</body>
+</html>
+

@@ -34,6 +34,12 @@ public class User {
     @Column(nullable = false, length = 30)
     private Role role;
 
+    @Column(length = 150)
+    private String organization;
+
+    @Column(name = "management_id", length = 100)
+    private String managementId;
+
     @Column(nullable = false)
     private boolean enabled = true;
 
@@ -92,6 +98,22 @@ public class User {
 
     public void setRole(Role role) {
         this.role = role;
+    }
+
+    public String getOrganization() {
+        return organization;
+    }
+
+    public void setOrganization(String organization) {
+        this.organization = organization;
+    }
+
+    public String getManagementId() {
+        return managementId;
+    }
+
+    public void setManagementId(String managementId) {
+        this.managementId = managementId;
     }
 
     public boolean isEnabled() {
