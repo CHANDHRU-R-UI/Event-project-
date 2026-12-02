@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organizer Dashboard - EventMS</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <a href="/dashboard.html" class="brand">EventMS Organizer</a>
+        <nav class="nav-links">
+            <a href="/dashboard.html">Dashboard</a>
+            <span id="user-badge" class="badge badge-success">Loading...</span>
+            <button id="logout-btn" type="button" class="btn btn-outline">Logout</button>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h1>Welcome to the Organizer Dashboard</h1>
+            <p class="subtitle" id="welcome-text">Verifying your session...</p>
+            <p>Phase 3 authentication is active. Event management, participant lists, QR scanning, and live analytics will be added in Phases 4–7.</p>
+        </section>
+    </main>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+            const user = await Auth.requireOrganizer();
+            if (!user) return;
+
+            document.getElementById("user-badge").textContent = `${user.name} (${user.role.replace("ROLE_", "")})`;
+            document.getElementById("welcome-text").textContent = `Signed in as ${user.email}`;
+            document.getElementById("logout-btn").addEventListener("click", () => Auth.logout());
+        });
+    </script>
+</body>
+</html>
+

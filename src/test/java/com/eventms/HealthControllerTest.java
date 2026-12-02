@@ -17,6 +17,7 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(HealthController.class)
@@ -45,9 +46,15 @@ class HealthControllerTest {
     }
 
     @Test
-    void protectedEndpointShouldRequireAuthentication() throws Exception {
+    void protectedApiShouldReturnUnauthorizedForAnonymousUser() throws Exception {
         mockMvc.perform(get("/api/events"))
-            .andExpect(status().isForbidden());
+            .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void protectedPageShouldRedirectToLoginForAnonymousUser() throws Exception {
+        mockMvc.perform(get("/dashboard.html"))
+            .andExpect(status().is3xxRedirection())
+            .andExpect(redirectedUrl("/login.html"));
     }
 }
-
