@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventMS - Event Registration & QR Attendance</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <a href="/" class="brand">EventMS</a>
+        <span>Phase 2: Project Setup</span>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h1>Event Registration & QR-Based Attendance System</h1>
+            <p>Backend setup verification page. Checking Spring Boot and MySQL status below:</p>
+            <div id="health-status">Checking backend status...</div>
+        </section>
+    </main>
+
+    <script>
+        async function checkHealth() {
+            const statusEl = document.getElementById("health-status");
+            try {
+                const response = await fetch("/api/public/health");
+                if (!response.ok) {
+                    throw new Error("HTTP " + response.status);
+                }
+                const data = await response.json();
+                statusEl.innerHTML =
+                    `<span class="badge badge-success">Backend: ${data.status} | Database: ${data.database || "MySQL"} (${data.databaseStatus})</span>`;
+            } catch (error) {
+                statusEl.innerHTML =
+                    `<span class="badge badge-error">Unable to reach backend: ${error.message}</span>`;
+            }
+        }
+        checkHealth();
+    </script>
+</body>
+</html>
+
