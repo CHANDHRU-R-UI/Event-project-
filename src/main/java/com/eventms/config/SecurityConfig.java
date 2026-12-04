@@ -82,6 +82,10 @@ public class SecurityConfig {
                 ).permitAll()
                 .requestMatchers("/api/auth/me").authenticated()
                 .requestMatchers(
+                    "/admin-organizers.html",
+                    "/api/admin/**"
+                ).hasRole("ADMIN")
+                .requestMatchers(
                     "/dashboard.html",
                     "/manage-events.html",
                     "/create-event.html",

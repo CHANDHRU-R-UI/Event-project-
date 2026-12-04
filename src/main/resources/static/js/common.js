@@ -79,6 +79,18 @@ const UI = {
         const badge = document.getElementById("user-badge");
         if (badge) {
             badge.textContent = `${user.name} (${user.role.replace("ROLE_", "")})`;
+
+            // Show Admin-only Organizers CRUD link dynamically in the navbar
+            const navLinks = badge.closest(".nav-links");
+            if (user.role === "ROLE_ADMIN" && navLinks && !navLinks.querySelector('a[href="/admin-organizers.html"]')) {
+                const orgLink = document.createElement("a");
+                orgLink.href = "/admin-organizers.html";
+                orgLink.textContent = "Organizers";
+                if (window.location.pathname === "/admin-organizers.html") {
+                    orgLink.classList.add("active");
+                }
+                navLinks.insertBefore(orgLink, badge);
+            }
         }
 
         const logoutBtn = document.getElementById("logout-btn");

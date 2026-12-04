@@ -43,6 +43,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.not;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -540,5 +541,103 @@ class EventManagementIntegrationTest {
                 .content("{\"eventName\":\"Robotics Expo\",\"description\":\"Annual robotics showcase\",\"eventDate\":\"2026-12-28\",\"startTime\":\"10:00\",\"endTime\":\"15:00\",\"venue\":\"Hall B\",\"capacity\":50}"))
             .andExpect(status().isCreated())
             .andExpect(jsonPath("$.createdByName").value("Dr. Kiran Patel"));
+    }
+
+    @Test
+    void adminCanPerformFullCrudOnOrganizersAndNonAdminIsBlocked() throws Exception {
+        MockHttpSession organizerSession = loginAs("org.a@eventms.local", "OrgPass@123");
+        MockHttpSession adminSession = loginAs("admin@eventms.local", "TestAdmin@123");
+
+        // 1. Regular organizer cannot access admin organizer CRUD endpoints or page
+        mockMvc.perform(get("/api/admin/organizers").session(organizerSession))
+            .andExpect(status().isForbidden());
+
+        mockMvc.perform(get("/admin-organizers.html").session(organizerSession))
+            .andExpect(status().isForbidden());
+
+        // 2. Admin creates a new organizer
+        String createOrgPayload = """
+            {
+              "name": "Prof. Meenakshi",
+              "organization": "City Tech Institute",
+              "managementId": "IT-CLUB",
+              "email": "meenakshi@cti.edu",
+              "password": "InitialPass@123"
+            }
+            """;
+
+        MvcResult createRes = mockMvc.perform(post("/api/admin/organizers")
+                .with(csrf())
+                .session(adminSession)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(createOrgPayload))
+            .andExpect(status().isCreated())
+            .andExpect(jsonPath("$.role").value("ROLE_ORGANIZER"))
+            .andExpect(jsonPath("$.enabled").value(true))
+            .andReturn();
+
+        long createdOrgId = objectMapper.readTree(createRes.getResponse().getContentAsString())
+            .get("id").asLong();
+
+        // 3. Admin reads/searches organizers
+        mockMvc.perform(get("/api/admin/organizers")
+                .param("search", "City Tech")
+                .session(adminSession))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.length()").value(1))
+            .andExpect(jsonPath("$[0].email").value("meenakshi@cti.edu"));
+
+        // 4. Admin updates organizer details & password
+        String updateOrgPayload = """
+            {
+              "name": "Prof. Meenakshi S",
+              "organization": "City Tech University",
+              "managementId": "IT-DEPT",
+              "email": "meenakshi@cti.edu",
+              "newPassword": "UpdatedPass@456",
+              "enabled": true
+            }
+            """;
+
+        mockMvc.perform(put("/api/admin/organizers/" + createdOrgId)
+                .with(csrf())
+                .session(adminSession)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(updateOrgPayload))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.organization").value("City Tech University"));
+
+        // Verify organizer can log in with the new password set by Admin
+        loginAs("meenakshi@cti.edu", "UpdatedPass@456");
+
+        // 5. Admin disables organizer -> login is blocked
+        mockMvc.perform(patch("/api/admin/organizers/" + createdOrgId + "/status")
+                .with(csrf())
+                .session(adminSession)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"enabled\":false}"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.enabled").value(false));
+
+        mockMvc.perform(post("/api/auth/login")
+                .with(csrf())
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"email\":\"meenakshi@cti.edu\",\"password\":\"UpdatedPass@456\"}"))
+            .andExpect(status().isForbidden());
+
+        // 6. Organizer with existing event cannot be hard-deleted; organizer without events can be deleted
+        createSampleEvent(organizerA, 20);
+        mockMvc.perform(delete("/api/admin/organizers/" + organizerA.getId())
+                .with(csrf())
+                .session(adminSession))
+            .andExpect(status().isBadRequest())
+            .andExpect(jsonPath("$.message").value(containsString("Cannot delete organizer")));
+
+        mockMvc.perform(delete("/api/admin/organizers/" + createdOrgId)
+                .with(csrf())
+                .session(adminSession))
+            .andExpect(status().isOk());
+
+        assertThat(userRepository.findById(createdOrgId)).isEmpty();
     }
 }

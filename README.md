@@ -209,6 +209,11 @@ mvn test
 | Organizer | `GET` | `/api/events/{id}/attendance/export` | Download CSV attendance report |
 | Organizer | `GET` | `/api/events/{id}/feedback` | View event feedback summary |
 | Organizer | `GET` | `/api/dashboard/summary` | Aggregated dashboard statistics |
+| Admin | `GET` | `/api/admin/organizers` | List/search all organizers (`ROLE_ADMIN` only) |
+| Admin | `POST` | `/api/admin/organizers` | Create a new organizer account (`ROLE_ADMIN` only) |
+| Admin | `PUT` | `/api/admin/organizers/{id}` | Update organizer details or reset password (`ROLE_ADMIN` only) |
+| Admin | `PATCH` | `/api/admin/organizers/{id}/status` | Enable or disable organizer login (`ROLE_ADMIN` only) |
+| Admin | `DELETE` | `/api/admin/organizers/{id}` | Delete organizer without linked events/check-ins (`ROLE_ADMIN` only) |
 
 ---
 

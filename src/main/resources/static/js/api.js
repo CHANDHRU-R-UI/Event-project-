@@ -128,5 +128,9 @@ const ApiClient = {
             method: "PATCH",
             body: body ? JSON.stringify(body) : undefined
         });
+    },
+
+    del(url) {
+        return this.request(url, { method: "DELETE" });
     }
 };

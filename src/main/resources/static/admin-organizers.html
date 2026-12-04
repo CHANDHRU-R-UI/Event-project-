@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Organizers (Admin) - EventMS</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <a href="/dashboard.html" class="brand">EventMS Admin</a>
+        <nav class="nav-links">
+            <a href="/dashboard.html">Dashboard</a>
+            <a href="/manage-events.html">Events</a>
+            <a href="/create-event.html">Create Event</a>
+            <a href="/participants.html">Participants</a>
+            <a href="/qr-scanner.html">QR Scanner</a>
+            <a href="/attendance-reports.html">Reports</a>
+            <span id="user-badge" class="badge badge-success">Loading...</span>
+            <button id="logout-btn" type="button" class="btn btn-outline btn-sm">Logout</button>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="section-header">
+            <div>
+                <h1>Manage Organizers (Admin Only)</h1>
+                <p class="subtitle" style="margin-bottom:0;">Create, edit, enable/disable, or delete organizer accounts across colleges and departments.</p>
+            </div>
+            <button type="button" id="open-create-modal-btn" class="btn btn-primary">+ Add Organizer</button>
+        </div>
+
+        <div id="admin-org-alert" class="alert hidden"></div>
+
+        <section class="card">
+            <div class="toolbar">
+                <input type="text" id="org-search-input" class="form-control"
+                       placeholder="Search by name, email, college, or management ID..." style="flex:1;">
+                <button type="button" id="org-search-btn" class="btn btn-outline">Search</button>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>College / Organization</th>
+                            <th>Management ID</th>
+                            <th>Events</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="organizers-body">
+                        <tr><td colspan="7" class="empty-state">Loading organizers...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Create / Edit Organizer Modal -->
+    <div id="organizer-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="modal-card">
+            <div class="section-header" style="margin-bottom:0.75rem;">
+                <h2 id="org-modal-title">Add Organizer</h2>
+                <button type="button" id="close-org-modal-btn" class="btn btn-outline btn-sm">Close</button>
+            </div>
+
+            <div id="org-modal-alert" class="alert hidden"></div>
+
+            <form id="organizer-crud-form">
+                <input type="hidden" id="org-edit-id">
+
+                <div class="form-group">
+                    <label for="org-name">Full Name *</label>
+                    <input type="text" id="org-name" class="form-control" required minlength="2" maxlength="100">
+                    <div class="field-error" data-error-for="name"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="org-organization">College / Institution / Organization *</label>
+                    <input type="text" id="org-organization" class="form-control" required minlength="2" maxlength="150">
+                    <div class="field-error" data-error-for="organization"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="org-management-id">Department / Club / Management ID *</label>
+                    <input type="text" id="org-management-id" class="form-control" required minlength="2" maxlength="100">
+                    <div class="field-error" data-error-for="managementId"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="org-email">Email Address *</label>
+                    <input type="email" id="org-email" class="form-control" required maxlength="150">
+                    <div class="field-error" data-error-for="email"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="org-password" id="org-password-label">Password *</label>
+                    <input type="password" id="org-password" class="form-control" minlength="8" maxlength="100"
+                           placeholder="Minimum 8 characters">
+                    <div class="field-error" data-error-for="password"></div>
+                    <div class="field-error" data-error-for="newPassword"></div>
+                </div>
+
+                <div class="form-group hidden" id="org-enabled-group">
+                    <label style="display:flex; align-items:center; gap:0.5rem; font-weight:600;">
+                        <input type="checkbox" id="org-enabled" checked> Account Enabled (can sign in)
+                    </label>
+                </div>
+
+                <div class="hero-actions">
+                    <button type="submit" id="org-save-btn" class="btn btn-primary">Save Organizer</button>
+                    <button type="button" id="cancel-org-modal-btn" class="btn btn-outline">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/common.js"></script>
+    <script src="/js/admin-organizers.js"></script>
+</body>
+</html>

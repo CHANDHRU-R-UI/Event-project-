@@ -15,5 +15,7 @@ public interface AttendanceRepository extends JpaRepository<Attendance, Long> {
     List<Attendance> findByRegistrationEventIdOrderByCheckInTimeDesc(Long eventId);
 
     long countByRegistrationEventId(Long eventId);
+
+    long countByCheckedInById(Long checkedInById);
 }
 
